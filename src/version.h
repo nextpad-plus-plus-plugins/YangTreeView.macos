@@ -4,6 +4,6 @@
 #pragma once
 #define YTV_VER_MAJOR 1
 #define YTV_VER_MINOR 0
-#define YTV_VER_PATCH 0
-#define YTV_VERSION_STR "1.0.0"
+#define YTV_VER_PATCH 1
+#define YTV_VERSION_STR "1.0.1"
 #define YTV_UPSTREAM_STR "1.2.1 (7c3d10e)"

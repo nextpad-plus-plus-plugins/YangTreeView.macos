@@ -16,8 +16,8 @@
 //    set with NPPM_SETBUFFERLANGTYPE on the current buffer id instead.
 //  * NPPN_DARKMODECHANGED is not emitted; the panel restyles itself from
 //    -viewDidChangeEffectiveAppearance (see DockPanelMac.mm).
-//  * The page's "focus-editor" (Esc) has no macOS plugin API equivalent and
-//    is ignored.
+//  * The page's "focus-editor" (Esc) sends NPPM_FOCUSEDITOR (host 1.1.5+);
+//    older hosts return 0 and it stays a no-op.
 //  * YANG_MODPATH uses ':' as separator (the upstream CLI already does on
 //    non-Windows); ';' is still accepted.
 
@@ -484,7 +484,10 @@ static void onPanelMessage(const std::string& m) {
     } else if (m == "popout") {
         if (!g_lastPage.empty()) openInBrowser(g_lastPage);
     } else if (m == "focus-editor") {
-        // No macOS plugin API to focus the editor; Esc is a no-op in the panel.
+        // Host 1.1.5+ answers NPPM_FOCUSEDITOR (returns 1 and moves key
+        // focus to the current editor); older hosts return 0 and Esc stays
+        // a no-op in the panel, as before.
+        npp(NPPM_FOCUSEDITOR);
     }
 }
 

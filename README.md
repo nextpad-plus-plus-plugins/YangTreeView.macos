@@ -85,8 +85,8 @@ panel UI is identical to the Windows plugin's, because it *is* the same page.
   from the view's appearance change and re-queries the host's dark mode.
 - The in-panel refresh shortcut needs no special handling: macOS menu key
   equivalents (⌃⌥Y) fire even while the web view has focus.
-- The page's Esc = "focus the editor" has no macOS plugin API equivalent
-  and is a no-op.
+- The page's Esc = "focus the editor" sends `NPPM_FOCUSEDITOR` (answered by
+  Nextpad++ 1.1.5 and later; a no-op on older hosts, which return 0).
 - `YANG_MODPATH` splits on `:` (and `;`).
 
 ## Build and test
